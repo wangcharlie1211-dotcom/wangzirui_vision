@@ -1,0 +1,9 @@
+# 原型首轮实测使用的值。每次试验仅修改一项，其他参数和场景种子保持不变。
+vision_dock:
+  ros__parameters:
+    max_linear_mps: 0.18
+    max_angular_rps: 0.60
+    turn_kp: 2.4
+    approach_kp: 1.25
+    steering_kp: 2.8
+    align_kp: 2.4

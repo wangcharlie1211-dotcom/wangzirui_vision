@@ -1,0 +1,26 @@
+# 本地 ROS 2 构建结果与运行记录
+/build/
+/install/
+/log/
+/runs/
+.ros/
+*.bag
+*.db3
+*.mcap
+
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# 编辑器、本地设置与凭据
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.pem
+*.key

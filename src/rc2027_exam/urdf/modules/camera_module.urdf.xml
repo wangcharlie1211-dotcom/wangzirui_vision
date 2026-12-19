@@ -1,0 +1,51 @@
+<exam_sensor_module type="camera">
+  <link name="exam_camera_link">
+    <visual>
+      <geometry><box size="0.04 0.06 0.03"/></geometry>
+      <material name="camera_black"><color rgba="0.1 0.1 0.1 1"/></material>
+    </visual>
+    <inertial>
+      <mass value="0.12"/>
+      <inertia ixx="0.000045" ixy="0" ixz="0" iyy="0.000025" iyz="0" izz="0.000052"/>
+    </inertial>
+  </link>
+
+  <joint name="exam_camera_joint" type="fixed">
+    <parent link="exam_camera_mount"/>
+    <child link="exam_camera_link"/>
+    <origin xyz="0.04 0 0.03" rpy="0 0.261799 0"/>
+  </joint>
+  <link name="exam_camera_optical_frame"/>
+  <joint name="exam_camera_optical_joint" type="fixed">
+    <parent link="exam_camera_link"/>
+    <child link="exam_camera_optical_frame"/>
+    <origin xyz="0 0 0" rpy="-1.57079632679 0 -1.57079632679"/>
+  </joint>
+
+  <gazebo reference="exam_camera_link">
+    <sensor name="exam_rgbd_sensor" type="depth">
+      <always_on>true</always_on>
+      <update_rate>15</update_rate>
+      <visualize>false</visualize>
+      <camera name="exam_rgbd">
+        <horizontal_fov>1.57079633</horizontal_fov>
+        <image>
+          <width>320</width>
+          <height>240</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip><near>0.05</near><far>5.0</far></clip>
+      </camera>
+      <plugin name="exam_rgbd_plugin" filename="libgazebo_ros_camera.so">
+        <ros>
+          <namespace>/exam</namespace>
+          <remapping>camera/image_depth:=camera/depth/image_raw</remapping>
+        </ros>
+        <camera_name>camera</camera_name>
+        <frame_name>exam_camera_optical_frame</frame_name>
+        <min_depth>0.05</min_depth>
+        <max_depth>5.0</max_depth>
+      </plugin>
+    </sensor>
+  </gazebo>
+</exam_sensor_module>

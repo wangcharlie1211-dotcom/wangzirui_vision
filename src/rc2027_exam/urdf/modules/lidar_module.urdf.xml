@@ -1,0 +1,6 @@
+<exam_sensor_module type="lidar">
+  <!-- Attach exam_lidar_link by a fixed joint to exam_lidar_mount.
+       Add physical mass/inertia. Use ray + libgazebo_ros_ray_sensor.so.
+       Publish LaserScan at /exam/scan, and PointCloud2 at /exam/lidar/points for 3D.
+       Choose range, horizontal/vertical sampling, rate and Gaussian noise. -->
+</exam_sensor_module>
